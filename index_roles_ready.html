@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDU PLATFORM — Образовательная платформа</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--blue:#4388ed;--blue-light:#91baff;--green:#39bd91;--green-light:#8bdfb9;--red:#f07179;--red-light:#ffabb0;--text:#345477;--muted:#8296ae;--line:#e8eff7;--pale:#f7fbff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#fff;color:var(--text);font-family:Manrope,Arial,sans-serif;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.container{width:min(1200px,90%);margin:auto}
+header{height:82px;background:rgba(255,255,255,.97);border-bottom:1px solid #eaf0f6;display:flex;align-items:center;position:sticky;top:0;z-index:20}
+.header-content{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{font-size:25px;font-weight:800;color:var(--blue);letter-spacing:-1px}
+.logo span{color:var(--green)}
+nav{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+nav a{font-size:14px;font-weight:700;color:#607995}
+nav a:hover{color:var(--blue)}
+.login{padding:10px 18px;border:1px solid #b9d5fa;border-radius:10px;color:var(--blue)}
+.hero{position:relative;min-height:570px;display:flex;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 85% 30%,#eaf3ff 0%,transparent 36%),radial-gradient(ellipse at 10% 85%,#e8faf2 0%,transparent 35%),#fff}
+.hero-content{position:relative;z-index:3;max-width:700px;padding:90px 0}
+.tag{display:inline-block;background:#e7f9f1;color:#239c70;padding:10px 17px;border-radius:30px;font-size:12px;font-weight:800;letter-spacing:1px;margin-bottom:25px}
+.hero h1{font-size:clamp(42px,6vw,70px);line-height:1.13;letter-spacing:-3px;margin-bottom:22px}
+.hero h1 span{color:var(--blue)}
+.hero p{max-width:540px;font-size:16px;line-height:1.8;color:var(--muted)}
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;padding:13px 22px;border-radius:11px;font-size:14px;font-weight:800;border:0;transition:.2s}
+.btn-primary{background:var(--blue);color:white;box-shadow:0 7px 20px #4388ed35}
+.btn-primary:hover{background:#2f76dc;transform:translateY(-2px)}
+.btn-secondary{color:var(--green);border:1px solid #b6e9d5;background:white}
+.btn-secondary:hover{background:#e7f9f1}
+.honeycomb{position:absolute;right:-15px;top:50%;transform:translateY(-50%);width:590px;height:550px;pointer-events:none;z-index:1}
+.hex{position:absolute;width:112px;height:126px;clip-path:polygon(25% 0%,75% 0%,100% 50%,75% 100%,25% 100%,0% 50%);animation:hexFloat 7s ease-in-out infinite}
+.hex.blue{background:var(--blue)}.hex.blue.light{background:var(--blue-light)}.hex.green{background:var(--green)}.hex.green.light{background:var(--green-light)}.hex.red{background:var(--red)}.hex.red.light{background:var(--red-light)}
+.h1{top:-30px;left:80px}.h2{top:-30px;left:194px;animation-delay:-1s}.h3{top:-30px;left:308px;animation-delay:-2s}.h4{top:-30px;left:422px;animation-delay:-3s}
+.h5{top:70px;left:23px;animation-delay:-2s}.h6{top:70px;left:137px;animation-delay:-3s}.h7{top:70px;left:365px;animation-delay:-1s}.h8{top:170px;left:-34px;animation-delay:-4s}
+.h9{top:170px;left:80px;animation-delay:-2s}.h10{top:170px;left:422px;animation-delay:-3s}.h11{top:270px;left:23px;animation-delay:-1s}.h12{top:270px;left:137px;animation-delay:-4s}
+.h13{top:370px;left:-34px;animation-delay:-2s}.h14{top:370px;left:80px;animation-delay:-3s}.h15{top:370px;left:422px;animation-delay:-1s}.h16{top:470px;left:23px;animation-delay:-4s}
+@keyframes hexFloat{0%,100%{margin-top:0}50%{margin-top:-7px}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:30px 0 65px}
+.stat{padding:24px;border:1px solid var(--line);border-radius:17px;background:white;box-shadow:0 8px 25px #42658b0a}
+.stat strong{display:block;font-size:29px;margin-bottom:5px}.stat:nth-child(1) strong{color:var(--blue)}.stat:nth-child(2) strong{color:var(--green)}.stat:nth-child(3) strong{color:var(--red)}
+.stat span{color:var(--muted);font-size:13px}
+.section{padding:65px 0 80px;scroll-margin-top:95px}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
+.section-heading h2{font-size:32px;letter-spacing:-1px}
+.section-heading p{margin-top:8px;color:var(--muted);font-size:14px}
+.course-panel,.manage-panel,.module-card,.lesson-card,.test-panel{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 25px #42658b0a}
+.course-panel{padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.course-panel h3{font-size:22px;margin-bottom:7px}.course-panel p{color:var(--muted);font-size:14px;line-height:1.7}
+.manage-panel{margin-top:22px;padding:24px;background:#fbfdff}
+.manage-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:18px}
+.manage-top h3{font-size:18px}
+.field{display:flex;flex-direction:column;gap:7px;margin:12px 0}
+.field label{font-size:13px;font-weight:800;color:#55718f}
+.field input,.field textarea{width:100%;border:1px solid #dce7f3;border-radius:10px;padding:12px 13px;color:var(--text);background:#fff;outline:none}
+.field input:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #4388ed18}
+.field textarea{min-height:75px;resize:vertical}
+.small-note{font-size:12px;color:var(--muted);line-height:1.6}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.module-list{display:grid;gap:16px;margin-top:22px}
+.module-card{overflow:hidden}
+.module-head{padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.module-title-wrap{display:flex;align-items:center;gap:13px}
+.module-number{width:42px;height:42px;border-radius:13px;background:#eaf3ff;color:var(--blue);display:grid;place-items:center;font-weight:800}
+.module-card.locked .module-number{background:#fff0f0;color:var(--red)}
+.module-head h3{font-size:17px}.module-head p{font-size:12px;color:var(--muted);margin-top:4px}
+.status{font-size:11px;font-weight:800;padding:7px 11px;border-radius:20px;background:#e7f9f1;color:#239c70;white-space:nowrap}
+.status.locked{background:#fff0f0;color:#d96b73}.status.current{background:#eaf3ff;color:var(--blue)}
+.module-body{padding:0 22px 22px}
+.module-description{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:15px}
+.lesson-list{display:grid;gap:12px}
+.lesson-card{padding:15px;border-radius:13px;box-shadow:none;background:#fcfdff}
+.lesson-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.lesson-top strong{font-size:14px}.lesson-done{font-size:11px;color:var(--green);font-weight:800}
+video{width:100%;max-height:430px;background:#edf3f9;border-radius:11px;display:block}
+.lesson-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.test-panel{margin-top:16px;padding:18px;background:#f9fcff;box-shadow:none}
+.test-panel h4{font-size:15px;margin-bottom:12px}
+.question{padding:12px 0;border-top:1px solid var(--line)}.question:first-of-type{border-top:0}
+.question p{font-size:13px;font-weight:800;margin-bottom:9px}
+.answer-option{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#607995;margin:7px 0;cursor:pointer}
+.answer-option input{margin-top:3px;accent-color:var(--blue)}
+.feedback{font-size:13px;font-weight:800;margin-top:10px}
+.feedback.good{color:var(--green)}.feedback.bad{color:var(--red)}
+.empty{padding:28px;text-align:center;border:1px dashed #cbdced;border-radius:15px;color:var(--muted);font-size:14px;background:#fbfdff}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn-small{border:1px solid #dce7f3;background:#fff;color:#5e7895;padding:8px 12px;border-radius:9px;font-size:12px;font-weight:800}
+.btn-small.danger{color:#d96b73;border-color:#f4d5d7}
+.btn-small.blue{color:var(--blue);border-color:#cfe1fb}
+.editor{border-top:1px solid var(--line);padding:18px 22px 22px;background:#fbfdff}
+.editor h4{font-size:15px;margin:5px 0 12px}
+.question-editor{padding:14px;border:1px solid var(--line);border-radius:12px;margin:12px 0;background:#fff}
+.question-editor .field{margin:8px 0}
+.hidden{display:none!important}
+.advantages{background:#f7fbff;border-top:1px solid #eaf1f8;border-bottom:1px solid #eaf1f8}
+.advantages-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin-top:35px}
+.advantage{background:white;padding:25px;border:1px solid var(--line);border-radius:17px}
+.advantage-icon{font-size:27px}.advantage h3{margin:15px 0 8px;font-size:16px}.advantage p{color:var(--muted);font-size:13px;line-height:1.8}
+.decor{display:flex;justify-content:center;gap:8px;padding:15px 0 55px}
+.decor-hex{width:35px;height:40px;clip-path:polygon(25% 0%,75% 0%,100% 50%,75% 100%,25% 100%,0 50%)}
+.decor-hex:nth-child(3n+1){background:var(--blue)}.decor-hex:nth-child(3n+2){background:var(--green)}.decor-hex:nth-child(3n){background:var(--red)}
+footer{padding:30px 0;border-top:1px solid #eaf0f6;color:var(--muted);font-size:13px}
+.footer-content{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#345477;color:white;padding:12px 18px;border-radius:12px;font-size:13px;box-shadow:0 8px 30px #34547730;z-index:100;opacity:0;pointer-events:none;transition:.25s}
+.toast.show{opacity:1}
+@media(max-width:1000px){.honeycomb{right:-230px;opacity:.35}}
+@media(max-width:700px){nav{gap:12px}.cards{grid-template-columns:1fr}.advantages-grid{grid-template-columns:1fr}.honeycomb{right:-300px;opacity:.25}.form-grid{grid-template-columns:1fr}}
+@media(max-width:520px){header{height:auto;padding:16px 0}.header-content{flex-direction:column;gap:14px}nav{justify-content:center}.hero{min-height:540px}.hero h1{font-size:42px;letter-spacing:-1.5px}.hero p{font-size:14px}.stats{grid-template-columns:1fr}.section-heading h2{font-size:26px}.honeycomb{right:-390px;opacity:.14}.course-panel{padding:20px}.module-head{padding:16px}.module-body{padding:0 15px 17px}}
+
+/* Профили */
+.profile-section{padding:55px 0 75px;background:#fbfdff;border-top:1px solid var(--line)}
+.profile-layout{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}
+.profile-card,.profile-details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 25px #42658b0a}
+.profile-card{text-align:center}
+.profile-avatar{width:112px;height:112px;border-radius:50%;object-fit:cover;background:#eaf3ff;border:4px solid #fff;box-shadow:0 0 0 1px #dce7f3;margin:0 auto 14px;display:grid;place-items:center;color:var(--blue);font-size:38px;font-weight:800;overflow:hidden}
+.profile-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-card h3{font-size:20px;margin-bottom:5px}
+.profile-card p{font-size:13px;color:var(--muted)}
+.role-pill{display:inline-block;margin-top:12px;padding:7px 12px;border-radius:20px;background:#eaf3ff;color:var(--blue);font-size:11px;font-weight:800}
+.profile-details h3{font-size:18px;margin-bottom:5px}
+.profile-details>p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:15px}
+.profile-form{max-width:650px}
+.profile-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.google-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px;border:1px solid #dce7f3;border-radius:11px;background:white;color:#45617e;font-weight:800}
+.google-mark{font-size:19px;font-weight:800;color:#4285f4}
+.profile-note{padding:13px 15px;border-radius:12px;background:#f2f8ff;color:#66809b;font-size:12px;line-height:1.6;margin-top:15px}
+.profile-email{overflow-wrap:anywhere}.auth-panel{margin-top:10px}.auth-panel .field{margin:12px 0}.auth-panel input{width:100%;padding:12px;border:1px solid #dce7f3;border-radius:10px;color:var(--text);outline:none}.auth-panel input:focus{border-color:var(--blue)}
+@media(max-width:700px){.profile-layout{grid-template-columns:1fr}.profile-card{max-width:none}}
+
+
+/* Роли и доступ к курсу — демонстрационный режим */
+.role-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.role-tools select{padding:10px 12px;border:1px solid #dce7f3;border-radius:10px;background:#fff;color:var(--text)}
+.role-dashboard{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.role-box{border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff}
+.role-box h4{font-size:15px;margin-bottom:8px}.role-box p{font-size:13px;color:var(--muted);line-height:1.7}
+.access-locked{padding:28px;border:1px solid #f4d5d7;background:#fffafa;border-radius:16px;text-align:center}
+.access-locked h3{color:#d96b73;margin-bottom:8px}.access-locked p{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:14px}
+.role-hidden{display:none!important}
+@media(max-width:700px){.role-dashboard{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="container header-content">
+    <a href="#" class="logo">EDU<span>.</span>PLATFORM</a>
+    <nav>
+      <a href="#">Главная</a>
+      <a href="#course">Обучение</a>
+      <a href="#advantages">О платформе</a>
+      <a href="#profile">Профиль</a>
+      <a href="#manage" class="login" id="manageNav">Управление</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="container"><div class="hero-content">
+    <div class="tag">ОБУЧЕНИЕ НОВОГО ПОКОЛЕНИЯ</div>
+    <h1>Знания открывают<br><span>новые возможности.</span></h1>
+    <p>Изучайте материалы курса, проходите уроки, проверяйте свои знания и постепенно двигайтесь к цели.</p>
+    <div class="hero-buttons">
+      <a href="#course" class="btn btn-primary">Перейти к обучению →</a>
+      <a href="#manage" class="btn btn-secondary">Управление курсом</a>
+    </div>
+  </div></div>
+  <div class="honeycomb">
+    <div class="hex green h1"></div><div class="hex blue light h2"></div><div class="hex red h3"></div><div class="hex green light h4"></div>
+    <div class="hex blue h5"></div><div class="hex green h6"></div><div class="hex red light h7"></div><div class="hex red h8"></div>
+    <div class="hex blue light h9"></div><div class="hex green h10"></div><div class="hex green light h11"></div><div class="hex red h12"></div>
+    <div class="hex blue h13"></div><div class="hex green h14"></div><div class="hex blue light h15"></div><div class="hex red light h16"></div>
+  </div>
+</section>
+<div class="container"><div class="stats">
+  <div class="stat"><strong id="statModules">0</strong><span>Учебных модулей</span></div>
+  <div class="stat"><strong id="statLessons">0</strong><span>Видеоуроков</span></div>
+  <div class="stat"><strong id="statProgress">0%</strong><span>Твой прогресс</span></div>
+</div></div>
+
+<section class="section container" id="course">
+  <div class="section-heading"><div><h2>Основной курс</h2><p>Проходи модули последовательно — следующий откроется после завершения предыдущего.</p></div></div>
+  <div class="course-panel">
+    <div><h3>Мой образовательный курс</h3><p>Здесь собраны все учебные модули, видеоуроки и проверочные тесты.</p></div>
+    <a href="#moduleList" class="btn btn-primary">Открыть программу ↓</a>
+  </div>
+  <div class="module-list" id="moduleList"></div>
+</section>
+
+<section class="section container" id="manage">
+  <div class="section-heading"><div><h2>Управление курсом</h2><p>Демонстрационная панель для добавления модулей, видеоуроков и тестов.</p></div></div>
+  <div class="manage-panel">
+    <div class="manage-top"><h3 id="manageTitle">Панель управления</h3><span class="status current" id="roleStatus">Проверка роли</span></div>
+    <p class="small-note" id="manageDescription">Войди в аккаунт преподавателя или администратора, чтобы управлять материалами.</p>
+    <form id="moduleForm">
+      <div class="form-grid">
+        <div class="field"><label for="moduleName">Название нового модуля</label><input id="moduleName" required maxlength="90" placeholder="Например: Введение в тему"></div>
+        <div class="field"><label for="moduleDescription">Краткое описание</label><input id="moduleDescription" maxlength="180" placeholder="Что изучит ученик"></div>
+      </div>
+      <button class="btn btn-primary" type="submit">＋ Добавить модуль</button>
+    </form>
+  </div>
+</section>
+
+
+<section class="profile-section" id="profile">
+  <div class="container">
+    <div class="section-heading"><div><h2>Личный кабинет</h2><p>Настрой имя и фотографию профиля. Эти данные можно изменить в любой момент.</p></div></div>
+    <div class="profile-layout">
+      <div class="profile-card">
+        <div class="profile-avatar" id="profileAvatar">У</div>
+        <h3 id="profileDisplayName">Новый ученик</h3>
+        <p class="profile-email" id="profileDisplayEmail">Вход ещё не выполнен</p>
+        <span class="role-pill" id="profileRole">Ученик · демонстрационный режим</span>
+      </div>
+      <div class="profile-details">
+        <h3>Данные профиля</h3>
+        <p>Имя и фамилию можно указать самостоятельно. Фотографию можно загрузить с компьютера.</p>
+        <div class="profile-form">
+          <div class="form-grid">
+            <div class="field"><label for="profileFirstName">Имя</label><input id="profileFirstName" maxlength="40" placeholder="Например, Максим"></div>
+            <div class="field"><label for="profileLastName">Фамилия</label><input id="profileLastName" maxlength="50" placeholder="Например, Аверин"></div>
+          </div>
+          <div class="field"><label for="profilePhoto">Фотография профиля</label><input id="profilePhoto" type="file" accept="image/*"></div>
+          <div class="profile-actions">
+            <button class="btn btn-primary" type="button" onclick="saveProfile()">Сохранить профиль</button>
+            <button class="btn-small" type="button" onclick="resetProfilePhoto()">Убрать фотографию</button>
+          </div>
+        </div>
+        <div class="auth-panel" id="authPanel">
+          <h3 style="margin-top:22px">Вход и регистрация</h3>
+          <p class="small-note" style="margin:6px 0 14px">Создай аккаунт или войди, чтобы пользоваться личным кабинетом.</p>
+          <div class="field"><label for="authEmail">Электронная почта</label><input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com"></div>
+          <div class="field"><label for="authPassword">Пароль</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Минимум 6 символов"></div>
+          <div class="profile-actions">
+            <button class="btn btn-primary" type="button" onclick="loginAccount()">Войти</button>
+            <button class="btn btn-secondary" type="button" onclick="registerAccount()">Создать аккаунт</button>
+          </div>
+          <button class="btn-small" style="margin-top:12px" type="button" onclick="resetPassword()">Забыли пароль?</button>
+        </div>
+        <div class="auth-panel hidden" id="authLogged">
+          <div class="profile-note">Ты вошёл в аккаунт <strong class="profile-email" id="authUserEmail"></strong>.</div>
+          <button class="btn-small danger" style="margin-top:12px" type="button" onclick="logoutAccount()">Выйти из аккаунта</button>
+        </div>
+        <div class="profile-note" style="margin-top:14px">Регистрация подтверждается письмом на почте. Профильное имя синхронизируется с аккаунтом, а фотография пока хранится в этом браузере.</div>
+      </div>
+    </div>
+
+    <div class="role-dashboard" id="roleDashboard"></div>
+  </div>
+</section>
+
+<div class="decor"><div class="decor-hex"></div><div class="decor-hex"></div><div class="decor-hex"></div><div class="decor-hex"></div><div class="decor-hex"></div><div class="decor-hex"></div><div class="decor-hex"></div><div class="decor-hex"></div></div>
+<section class="section advantages" id="advantages"><div class="container">
+  <div class="section-heading"><div><h2>Почему именно мы?</h2><p>Всё необходимое для комфортного обучения в одном месте.</p></div></div>
+  <div class="advantages-grid">
+    <div class="advantage"><div class="advantage-icon">◈</div><h3>Удобное обучение</h3><p>Проходи уроки в своём темпе и возвращайся к материалам.</p></div>
+    <div class="advantage"><div class="advantage-icon">▤</div><h3>Практические тесты</h3><p>Проверяй полученные знания и отслеживай результаты.</p></div>
+    <div class="advantage"><div class="advantage-icon">⬡</div><h3>Система прогресса</h3><p>Завершай модули и постепенно открывай новые разделы курса.</p></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="container footer-content"><span>© 2026 EDU PLATFORM</span><span>Обучение начинается с первого шага.</span></div></footer>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://mcgujtbvbenojjlwlsim.supabase.co";
+const SUPABASE_KEY = "sb_publishable_8JrjFIKiCNUov1N4rqYdPA_jz2Wx4bi";
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let authSession = null;
+const DB_NAME = 'EduPlatformVideos';
+const STORE_NAME = 'videos';
+let db;
+let modules = [];
+let progress = {};
+let profile = {firstName:'',lastName:'',email:'',photo:''};
+let currentRole = 'student';
+let courseAccess = localStorage.getItem('edu_demo_course_access') === 'true';
+
+function openDatabase(){
+  return new Promise((resolve,reject)=>{
+    const request=indexedDB.open(DB_NAME,1);
+    request.onupgradeneeded=()=>request.result.createObjectStore(STORE_NAME);
+    request.onsuccess=()=>{db=request.result;resolve(db)};
+    request.onerror=()=>reject(request.error);
+  });
+}
+function videoStore(mode='readonly'){return db.transaction(STORE_NAME,mode).objectStore(STORE_NAME)}
+function saveVideo(id,file){
+  return new Promise((resolve,reject)=>{const r=videoStore('readwrite').put(file,id);r.onsuccess=resolve;r.onerror=()=>reject(r.error)});
+}
+function getVideo(id){
+  return new Promise((resolve,reject)=>{const r=videoStore().get(id);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
+}
+function deleteVideo(id){return new Promise(resolve=>{const r=videoStore('readwrite').delete(id);r.onsuccess=resolve;r.onerror=resolve})}
+function saveState(){
+  localStorage.setItem('edu_modules_v1',JSON.stringify(modules));
+  localStorage.setItem('edu_progress_v1',JSON.stringify(progress));
+}
+function loadState(){
+  try{modules=JSON.parse(localStorage.getItem('edu_modules_v1')||'[]')}catch{modules=[]}
+  try{progress=JSON.parse(localStorage.getItem('edu_progress_v1')||'{}')}catch{progress={}}
+  if(!modules.length){
+    modules=[{id:'m1',name:'Первый модуль',description:'Это пример. Можешь переименовать или удалить его и создать свой.',lessons:[],questions:[]}];
+    saveState();
+  }
+}
+function uid(){return 'id_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7)}
+function escapeHtml(value=''){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function notify(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.classList.remove('show'),2600)}
+function moduleUnlocked(index){return index===0||isModuleComplete(modules[index-1])}
+function isModuleComplete(module){
+  if(!module||!module.lessons?.length||!module.questions?.length)return false;
+  const p=progress[module.id]||{};
+  return module.lessons.every(l=>p.watched?.includes(l.id))&&p.testPassed===true;
+}
+function render(){
+  const list=document.getElementById('moduleList');
+  let lessonCount=modules.reduce((n,m)=>n+(m.lessons?.length||0),0);
+  let completed=modules.filter(isModuleComplete).length;
+  document.getElementById('statModules').textContent=modules.length;
+  document.getElementById('statLessons').textContent=lessonCount;
+  document.getElementById('statProgress').textContent=(modules.length?Math.round(completed/modules.length*100):0)+'%';
+  if(currentRole==='student'&&!courseAccess){list.innerHTML='<div class="access-locked"><h3>Курс пока недоступен</h3><p>Чтобы открыть уроки и начать обучение, сначала необходимо приобрести курс. После подтверждения оплаты доступ появится здесь.</p><span class="status locked">Ожидает покупки</span></div>';return}
+  if(!modules.length){list.innerHTML='<div class="empty">Пока нет модулей. Добавь первый в панели управления.</div>';return}
+  list.innerHTML=modules.map((m,i)=>{
+    const unlocked=moduleUnlocked(i),done=isModuleComplete(m),p=progress[m.id]||{};
+    const watched=p.watched||[];
+    const status=done?'<span class="status">Завершён</span>':unlocked?'<span class="status current">Доступен</span>':'<span class="status locked">Закрыт</span>';
+    return `<article class="module-card ${unlocked?'':'locked'}">
+      <div class="module-head"><div class="module-title-wrap"><div class="module-number">${String(i+1).padStart(2,'0')}</div><div><h3>${escapeHtml(m.name)}</h3><p>${m.lessons.length} видеоурок(ов) · ${m.questions.length} вопрос(ов)</p></div></div><div class="admin-actions">${status}${canManageMaterials()?`<button class="btn-small blue" onclick="toggleEditor('${m.id}')">Настроить</button>`:''}</div></div>
+      <div class="module-body">${m.description?`<p class="module-description">${escapeHtml(m.description)}</p>`:''}
+      ${!unlocked?'<div class="empty">Этот модуль пока закрыт. Заверши предыдущий модуль, чтобы открыть его.</div>':`
+        <div class="lesson-list">${m.lessons.length?m.lessons.map((l,j)=>`<div class="lesson-card">
+          <div class="lesson-top"><strong>${j+1}. ${escapeHtml(l.title)}</strong>${watched.includes(l.id)?'<span class="lesson-done">✓ Просмотрено</span>':'<span class="small-note">Посмотри видео до конца</span>'}</div>
+          <div id="video-${l.id}" class="video-slot"><div class="empty">Загружаем видео…</div></div>
+        </div>`).join(''):'<div class="empty">В этом модуле пока нет видеоуроков.</div>'}</div>
+        ${m.questions.length?renderTest(m,p):'<div class="test-panel"><h4>Проверочный тест</h4><p class="small-note">Преподаватель ещё не добавил вопросы к этому модулю.</p></div>'}
+      `}
+      </div>
+      <div class="editor hidden ${canManageMaterials()?'':'role-hidden'}" id="editor-${m.id}">
+        <h4>Настройки модуля</h4>
+        <div class="field"><label>Название</label><input id="edit-name-${m.id}" maxlength="90" value="${escapeHtml(m.name)}"></div>
+        <div class="field"><label>Описание</label><input id="edit-desc-${m.id}" maxlength="180" value="${escapeHtml(m.description||'')}"></div>
+        <div class="admin-actions"><button class="btn-small blue" onclick="saveModule('${m.id}')">Сохранить</button><button class="btn-small danger" onclick="removeModule('${m.id}')">Удалить модуль</button></div>
+        <hr style="border:0;border-top:1px solid #e8eff7;margin:18px 0">
+        <h4>Добавить видеоурок</h4>
+        <div class="form-grid"><div class="field"><label>Название урока</label><input id="lesson-title-${m.id}" placeholder="Например: Урок 1 — Основы"></div><div class="field"><label>Видеофайл</label><input id="lesson-file-${m.id}" type="file" accept="video/*"></div></div>
+        <button class="btn-small blue" onclick="addLesson('${m.id}')">＋ Добавить видео</button>
+        <p class="small-note" style="margin-top:8px">Видео сохраняется в хранилище этого браузера на этом компьютере. Большие файлы могут занимать много места. Пока это не облачная загрузка.</p>
+        ${m.lessons.length?`<h4 style="margin-top:18px">Уроки в модуле</h4>${m.lessons.map((l,j)=>`<div class="lesson-top"><span style="font-size:13px">${j+1}. ${escapeHtml(l.title)}</span><button class="btn-small danger" onclick="removeLesson('${m.id}','${l.id}')">Удалить</button></div>`).join('')}`:''}
+        <hr style="border:0;border-top:1px solid #e8eff7;margin:18px 0">
+        <h4>Тест модуля</h4>
+        <p class="small-note">Добавь вопросы с несколькими вариантами ответа. Для каждого вопроса отметь правильный вариант.</p>
+        <div id="questions-editor-${m.id}">${(m.questions||[]).map((q,j)=>questionEditor(m.id,q,j)).join('')}</div>
+        <button class="btn-small blue" onclick="addQuestion('${m.id}')">＋ Добавить вопрос</button>
+      </div>
+    </article>`;
+  }).join('');
+  modules.forEach(m=>{if(moduleUnlocked(modules.indexOf(m)))m.lessons.forEach(l=>mountVideo(m,l))});
+}
+function renderTest(m,p){
+  if(p.testPassed)return `<div class="test-panel"><h4>Тест пройден ✓</h4><p class="small-note">Результат сохранён. Модуль завершён.</p></div>`;
+  return `<div class="test-panel"><h4>Проверочный тест</h4><p class="small-note" style="margin-bottom:10px">Ответь на все вопросы. Для прохождения нужно набрать не менее 70% правильных ответов.</p>
+  <form onsubmit="submitTest(event,'${m.id}')">${m.questions.map((q,i)=>`<div class="question"><p>${i+1}. ${escapeHtml(q.text)}</p>${q.options.map((o,j)=>`<label class="answer-option"><input type="radio" name="q-${m.id}-${i}" value="${j}" required><span>${escapeHtml(o)}</span></label>`).join('')}</div>`).join('')}
+  <button class="btn btn-primary" type="submit" style="margin-top:12px">Проверить ответы</button><div id="test-feedback-${m.id}" class="feedback"></div></form></div>`;
+}
+function questionEditor(moduleId,q,index){
+  return `<div class="question-editor" id="qedit-${moduleId}-${q.id}">
+    <div class="manage-top"><strong>Вопрос ${index+1}</strong><button class="btn-small danger" onclick="removeQuestion('${moduleId}','${q.id}')">Удалить</button></div>
+    <div class="field"><label>Текст вопроса</label><input id="qtext-${q.id}" value="${escapeHtml(q.text)}" placeholder="Введите вопрос"></div>
+    <div class="form-grid">${[0,1,2,3].map(i=>`<div class="field"><label>Вариант ${i+1}${i===0?'':' '}</label><input id="qopt-${q.id}-${i}" value="${escapeHtml(q.options[i]||'')}" placeholder="Вариант ответа ${i+1}"></div>`).join('')}</div>
+    <div class="field"><label>Правильный вариант</label><select id="qcorrect-${q.id}" style="padding:11px;border:1px solid #dce7f3;border-radius:10px;color:#345477;background:#fff">${[0,1,2,3].map(i=>`<option value="${i}" ${q.correct===i?'selected':''}>Вариант ${i+1}</option>`).join('')}</select></div>
+    <button class="btn-small blue" onclick="saveQuestion('${moduleId}','${q.id}')">Сохранить вопрос</button>
+  </div>`;
+}
+function toggleEditor(id){if(!requireManager())return;document.getElementById('editor-'+id).classList.toggle('hidden')}
+function saveModule(id){
+  if(!requireManager())return;
+  const m=modules.find(x=>x.id===id);m.name=document.getElementById('edit-name-'+id).value.trim()||m.name;m.description=document.getElementById('edit-desc-'+id).value.trim();saveState();render();notify('Изменения сохранены');
+}
+function removeModule(id){
+  if(!requireManager())return;
+  if(!confirm('Удалить модуль вместе с его уроками и тестом?'))return;
+  const m=modules.find(x=>x.id===id);if(m)m.lessons.forEach(l=>deleteVideo(l.id));
+  modules=modules.filter(x=>x.id!==id);delete progress[id];saveState();render();notify('Модуль удалён');
+}
+document.getElementById('moduleForm').addEventListener('submit',e=>{
+  e.preventDefault();if(!requireManager())return;const name=document.getElementById('moduleName').value.trim();if(!name)return;
+  modules.push({id:uid(),name,description:document.getElementById('moduleDescription').value.trim(),lessons:[],questions:[]});
+  saveState();e.target.reset();render();notify('Модуль добавлен');
+});
+async function addLesson(moduleId){
+  if(!requireManager())return;
+  const titleEl=document.getElementById('lesson-title-'+moduleId),fileEl=document.getElementById('lesson-file-'+moduleId);
+  const title=titleEl.value.trim(),file=fileEl.files[0];
+  if(!title||!file){notify('Укажи название урока и выбери видеофайл');return}
+  if(!file.type.startsWith('video/')){notify('Выбери видеофайл');return}
+  const lesson={id:uid(),title,fileName:file.name};
+  try{await saveVideo(lesson.id,file);modules.find(m=>m.id===moduleId).lessons.push(lesson);saveState();render();notify('Видеоурок добавлен')}
+  catch{notify('Не удалось сохранить файл. Возможно, не хватает места в браузере.')}
+}
+async function mountVideo(m,l){
+  const slot=document.getElementById('video-'+l.id);if(!slot||slot.dataset.ready)return;
+  slot.dataset.ready='1';
+  try{
+    const file=await getVideo(l.id);
+    if(!file){slot.innerHTML='<div class="empty">Файл видео не найден в этом браузере. Добавь его заново через настройки модуля.</div>';return}
+    const url=URL.createObjectURL(file);
+    slot.innerHTML=`<video controls preload="metadata" src="${url}"></video>`;
+    const video=slot.querySelector('video');
+    video.addEventListener('ended',()=>markWatched(m.id,l.id));
+  }catch{slot.innerHTML='<div class="empty">Не удалось открыть видео.</div>'}
+}
+function markWatched(moduleId,lessonId){
+  const p=progress[moduleId]||(progress[moduleId]={watched:[],testPassed:false});
+  if(!p.watched.includes(lessonId)){p.watched.push(lessonId);saveState();render();notify('Урок отмечен как просмотренный')}
+}
+async function removeLesson(moduleId,lessonId){
+  if(!requireManager())return;
+  if(!confirm('Удалить этот видеоурок?'))return;
+  const m=modules.find(x=>x.id===moduleId);m.lessons=m.lessons.filter(l=>l.id!==lessonId);
+  const p=progress[moduleId];if(p)p.watched=(p.watched||[]).filter(id=>id!==lessonId);
+  await deleteVideo(lessonId);saveState();render();notify('Урок удалён');
+}
+function addQuestion(moduleId){
+  if(!requireManager())return;
+  const m=modules.find(x=>x.id===moduleId);
+  m.questions.push({id:uid(),text:'',options:['','','',''],correct:0});saveState();render();
+  document.getElementById('editor-'+moduleId).classList.remove('hidden');
+}
+function saveQuestion(moduleId,qid){
+  if(!requireManager())return;
+  const m=modules.find(x=>x.id===moduleId),q=m.questions.find(x=>x.id===qid);
+  q.text=document.getElementById('qtext-'+qid).value.trim();
+  q.options=[0,1,2,3].map(i=>document.getElementById('qopt-'+qid+'-'+i).value.trim());
+  q.correct=Number(document.getElementById('qcorrect-'+qid).value);
+  if(!q.text||q.options.some(o=>!o)){notify('Заполни вопрос и все четыре варианта');return}
+  saveState();render();document.getElementById('editor-'+moduleId).classList.remove('hidden');notify('Вопрос сохранён');
+}
+function removeQuestion(moduleId,qid){
+  if(!requireManager())return;
+  const m=modules.find(x=>x.id===moduleId);m.questions=m.questions.filter(q=>q.id!==qid);
+  if(progress[moduleId])progress[moduleId].testPassed=false;
+  saveState();render();document.getElementById('editor-'+moduleId).classList.remove('hidden');
+}
+function submitTest(event,moduleId){
+  event.preventDefault();const m=modules.find(x=>x.id===moduleId);
+  const p=progress[moduleId]||{watched:[],testPassed:false};
+  const allWatched=m.lessons.length>0&&m.lessons.every(l=>p.watched?.includes(l.id));
+  if(!allWatched){document.getElementById('test-feedback-'+moduleId).textContent='Сначала досмотри все видеоуроки до конца.';document.getElementById('test-feedback-'+moduleId).className='feedback bad';return}
+  const data=new FormData(event.target);let score=0;
+  m.questions.forEach((q,i)=>{if(Number(data.get('q-'+moduleId+'-'+i))===q.correct)score++});
+  const percent=Math.round(score/m.questions.length*100);
+  const feedback=document.getElementById('test-feedback-'+moduleId);
+  if(percent>=70){progress[moduleId]={...p,testPassed:true};saveState();render();notify('Отлично! Модуль завершён.');}
+  else{feedback.textContent=`Результат: ${score} из ${m.questions.length} (${percent}%). Нужно набрать не менее 70%. Попробуй ещё раз.`;feedback.className='feedback bad'}
+}
+
+function roleName(role){return ({student:'Ученик',teacher:'Преподаватель',admin:'Администратор'})[role]||'Ученик'}
+function roleInitial(){return currentRole==='admin'?'А':currentRole==='teacher'?'П':'У'}
+function canManageMaterials(){return !!authSession?.user&&(currentRole==='teacher'||currentRole==='admin')}
+function requireManager(){if(!canManageMaterials()){notify('Для этого действия нужна роль преподавателя или администратора.');return false}return true}
+function applyRoleVisibility(){
+  const manage=document.getElementById('manage');const nav=document.getElementById('manageNav');
+  const allowed=canManageMaterials();manage.classList.toggle('role-hidden',!allowed);nav.classList.toggle('role-hidden',!allowed);
+  document.querySelectorAll('.hero-buttons a[href="#manage"]').forEach(a=>a.classList.toggle('role-hidden',!allowed));
+  document.getElementById('manageTitle').textContent=currentRole==='admin'?'Панель администратора':'Панель преподавателя';
+  document.getElementById('roleStatus').textContent=authSession?.user?'Роль подтверждена':'Нет входа';
+  document.getElementById('manageDescription').textContent=allowed?(currentRole==='admin'?'Роль администратора загружена из профиля Supabase.':'Роль преподавателя загружена из профиля Supabase.'):'Войди в аккаунт с ролью преподавателя или администратора. Роль назначается администратором в базе данных.';
+}
+function renderRoleDashboard(){
+  const el=document.getElementById('roleDashboard');if(!el)return;
+  if(currentRole==='student'){
+    el.innerHTML=`<div class="role-box"><h4>Моё обучение</h4><p>${courseAccess?'Доступ к курсу предоставлен. Можно продолжать обучение.':'Доступ ещё не приобретён. После покупки здесь появятся модули и прогресс.'}</p></div><div class="role-box"><h4>Мой прогресс</h4><p>Завершено модулей: ${modules.filter(isModuleComplete).length} из ${modules.length}. Результаты тестов будут отображаться здесь.</p></div>`;
+  }else if(currentRole==='teacher'){
+    el.innerHTML=`<div class="role-box"><h4>Рабочее пространство преподавателя</h4><p>Создавай модули, добавляй видеоуроки и тесты. Ученические результаты и список назначенных групп подключим следующим этапом.</p></div><div class="role-box"><h4>Мои материалы</h4><p>Сейчас в курсе ${modules.length} модулей и ${modules.reduce((n,m)=>n+(m.lessons?.length||0),0)} видеоуроков.</p></div>`;
+  }else{
+    el.innerHTML=`<div class="role-box"><h4>Администрирование</h4><p>Администратор сможет управлять учениками и преподавателями, назначать роли и выдавать доступ к курсу.</p></div><div class="role-box"><h4>Доступ к курсу · тестовая настройка</h4><p>Пока оплата не подключена, доступ можно вручную включить для проверки интерфейса.</p><button class="btn btn-primary" type="button" style="margin-top:12px" onclick="toggleCourseAccess()">${courseAccess?'Закрыть доступ ученикам':'Выдать тестовый доступ ученикам'}</button><p class="small-note" style="margin-top:10px">Это переключатель прототипа на этом компьютере, не реальная выдача доступа конкретному аккаунту.</p></div>`;
+  }
+}
+function toggleCourseAccess(){courseAccess=!courseAccess;localStorage.setItem('edu_demo_course_access',String(courseAccess));renderRoleDashboard();render();notify(courseAccess?'Тестовый доступ к курсу включён':'Тестовый доступ к курсу закрыт')}
+
+function loadProfile(){
+  try{profile={...profile,...JSON.parse(localStorage.getItem('edu_profile_v1')||'{}')}}catch{}
+  document.getElementById('profileFirstName').value=profile.firstName||'';
+  document.getElementById('profileLastName').value=profile.lastName||'';
+  document.getElementById('profileDisplayEmail').textContent=profile.email||'Вход ещё не выполнен';
+  updateProfileCard();
+}
+function updateProfileCard(){
+  const name=[profile.firstName,profile.lastName].filter(Boolean).join(' ')||'Новый ученик';
+  document.getElementById('profileDisplayName').textContent=name;
+  const avatar=document.getElementById('profileAvatar');
+  avatar.innerHTML=profile.photo?`<img src="${profile.photo}" alt="Аватар профиля">`:escapeHtml((profile.firstName||roleInitial()).slice(0,1).toUpperCase());
+  document.getElementById('profileRole').textContent=authSession?.user?roleName(currentRole):'Не авторизован';
+  renderRoleDashboard();
+}
+async function saveProfile(){
+  profile.firstName=document.getElementById('profileFirstName').value.trim();
+  profile.lastName=document.getElementById('profileLastName').value.trim();
+  try{
+    localStorage.setItem('edu_profile_v1',JSON.stringify(profile));
+    if(authSession?.user){
+      const {error}=await sb.auth.updateUser({data:{first_name:profile.firstName,last_name:profile.lastName}});
+      if(error)throw error;
+    }
+    updateProfileCard();notify('Профиль сохранён');
+  }catch(error){notify(error?.message||'Не удалось сохранить профиль.')}
+}
+document.getElementById('profilePhoto').addEventListener('change',event=>{
+  const file=event.target.files?.[0];if(!file)return;
+  if(!file.type.startsWith('image/')){notify('Выбери изображение');return}
+  if(file.size>3*1024*1024){notify('Фото должно быть меньше 3 МБ');event.target.value='';return}
+  const reader=new FileReader();
+  reader.onload=()=>{profile.photo=String(reader.result);try{localStorage.setItem('edu_profile_v1',JSON.stringify(profile));updateProfileCard();notify('Фотография обновлена')}catch{notify('Не удалось сохранить фотографию')}};
+  reader.readAsDataURL(file);
+});
+function resetProfilePhoto(){
+  profile.photo='';document.getElementById('profilePhoto').value='';
+  try{localStorage.setItem('edu_profile_v1',JSON.stringify(profile));updateProfileCard();notify('Фотография удалена')}catch{notify('Не удалось обновить профиль')}
+}
+function authRedirectUrl(){
+  return window.location.origin==='null' ? 'http://localhost:3000' : window.location.origin;
+}
+function authErrorMessage(error){
+  const message=error?.message||'Неизвестная ошибка авторизации';
+  if(message.toLowerCase().includes('invalid login credentials'))return 'Неверная почта или пароль.';
+  if(message.toLowerCase().includes('user already registered'))return 'Аккаунт с такой почтой уже существует. Попробуй войти.';
+  if(message.toLowerCase().includes('password'))return 'Проверь пароль: он должен содержать не менее 6 символов.';
+  return message;
+}
+async function registerAccount(){
+  const email=document.getElementById('authEmail').value.trim();
+  const password=document.getElementById('authPassword').value;
+  if(!email||!password){notify('Введи почту и пароль');return}
+  if(password.length<6){notify('Пароль должен содержать минимум 6 символов');return}
+  const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:authRedirectUrl()}});
+  if(error){notify(authErrorMessage(error));return}
+  if(data.session){notify('Аккаунт создан. Ты вошёл в систему.')}
+  else{notify('Письмо для подтверждения отправлено на почту.')}
+}
+async function loginAccount(){
+  const email=document.getElementById('authEmail').value.trim();
+  const password=document.getElementById('authPassword').value;
+  if(!email||!password){notify('Введи почту и пароль');return}
+  const {error}=await sb.auth.signInWithPassword({email,password});
+  if(error){notify(authErrorMessage(error));return}
+  notify('Вход выполнен!');
+}
+async function logoutAccount(){
+  const {error}=await sb.auth.signOut();
+  if(error){notify(authErrorMessage(error));return}
+  notify('Ты вышел из аккаунта');
+}
+async function resetPassword(){
+  const email=document.getElementById('authEmail').value.trim();
+  if(!email){notify('Сначала введи свою почту');return}
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:authRedirectUrl()});
+  if(error){notify(authErrorMessage(error));return}
+  notify('Письмо для сброса пароля отправлено');
+}
+async function loadUserRole(){
+  currentRole='student';
+  if(!authSession?.user){applyRoleVisibility();updateProfileCard();render();return}
+  const {data,error}=await sb.from('profiles').select('role, display_name').eq('id',authSession.user.id).maybeSingle();
+  if(error){
+    console.error('Не удалось загрузить роль профиля:',error);
+    notify('Не удалось загрузить роль из профиля. Проверь таблицу profiles и RLS.');
+  }else if(data&&['student','teacher','admin'].includes(data.role)){
+    currentRole=data.role;
+    if(data.display_name&&!profile.firstName&&!profile.lastName){
+      const parts=data.display_name.trim().split(/\s+/);
+      profile.firstName=parts.shift()||'';profile.lastName=parts.join(' ');
+      document.getElementById('profileFirstName').value=profile.firstName;
+      document.getElementById('profileLastName').value=profile.lastName;
+      localStorage.setItem('edu_profile_v1',JSON.stringify(profile));
+    }
+  }
+  applyRoleVisibility();updateProfileCard();render();
+}
+function updateAuthUI(session){
+  authSession=session;
+  const logged=!!session?.user;
+  document.getElementById('authPanel').classList.toggle('hidden',logged);
+  document.getElementById('authLogged').classList.toggle('hidden',!logged);
+  const email=session?.user?.email||'';
+  document.getElementById('authUserEmail').textContent=email;
+  if(logged){
+    profile.email=email;
+    const metadata=session.user.user_metadata||{};
+    if(!profile.firstName&&metadata.first_name)profile.firstName=metadata.first_name;
+    if(!profile.lastName&&metadata.last_name)profile.lastName=metadata.last_name;
+    document.getElementById('profileFirstName').value=profile.firstName||'';
+    document.getElementById('profileLastName').value=profile.lastName||'';
+    localStorage.setItem('edu_profile_v1',JSON.stringify(profile));
+  }else{
+    profile.email='';
+  }
+  document.getElementById('profileDisplayEmail').textContent=email||'Вход ещё не выполнен';
+  updateProfileCard();
+}
+async function initializeAuth(){
+  const {data,error}=await sb.auth.getSession();
+  if(error)notify('Не удалось проверить сессию: '+authErrorMessage(error));
+  updateAuthUI(data?.session||null);
+  sb.auth.onAuthStateChange((_event,session)=>{updateAuthUI(session);setTimeout(()=>loadUserRole(),0)});
+  await loadUserRole();
+}
+
+(async function init(){
+  loadState();
+  loadProfile();
+  applyRoleVisibility();
+  try{await openDatabase()}catch{notify('Браузер не разрешил локальное хранилище видео. Попробуй открыть страницу в Яндекс Браузере или Chrome.')}
+  render();
+  await initializeAuth();
+})();
+</script>
+</body>
+</html>
